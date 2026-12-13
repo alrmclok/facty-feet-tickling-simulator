@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <link rel="icon" type="image/png" href="%BASE_URL%favicon.ico"/>
+  <title>Facty Tickling Simulator</title>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Facty Tickling Simulator"/>
+  <meta property="og:description" content="Tap, upgrade in the shop, and summon Yohan."/>
+  <meta property="og:image" content="https://i.postimg.cc/vHbMFPvs/image.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+</head>
+<body>
+<div id="start" class="overlay"><div class="card"><h1>Facty Feet Tickling Simulator</h1><button id="startBtn" class="btn">Tap to start</button></div></div>
+
+<main id="game" class="screen">
+  <header class="top">
+    <div><div id="clicks" class="big">0</div><small id="perTap"></small></div>
+    <div class="btns">
+      <button class="btn" data-open="shop"><i data-lucide="shopping-cart"></i>Shop</button>
+      <button class="btn" data-open="stats"><i data-lucide="trophy"></i>Stats</button>
+      <button class="btn" data-open="settings" aria-label="Settings"><i data-lucide="settings"></i></button>
+      <button id="replayBtn" class="btn hidden"><i data-lucide="swords"></i>Replay</button>
+    </div>
+  </header>
+  <div id="debugBar" class="hidden"><button class="btn" id="dbgCash">+1000</button><button class="btn" id="dbgBoss">Summon Yohan</button> <small id="dbgInfo"></small></div>
+  <section id="stage"><div id="bubble" class="bubble hidden"></div><div id="stageInner"></div></section>
+  <footer id="equipRow"></footer>
+</main>
+
+<main id="boss" class="screen hidden" data-st="safe" data-ph="1">
+  <div id="bossSpikes"><i class="sp top"></i><i class="sp bot"></i></div>
+  <header class="top col"><div class="between"><b id="phaseLbl"></b><span id="cps">0 CPS</span></div>
+    <div class="bar"><i id="hpFill"></i></div><small id="hpTxt"></small>
+    <div class="bar"><i id="tFill" class="blue"></i></div><small id="tTxt"></small></header>
+  <div id="bossLabel"></div>
+  <section id="yohanBox"><div id="yBubble" class="bubble hidden"></div><div id="orbX"><div id="orbY"><div id="bopper"><div id="yohanImg"></div></div></div></div></section>
+</main>
+
+<div id="shop" class="panel hidden"><div class="card"><h2>Shop</h2><div id="shopList"></div><button class="btn" data-close>Close</button></div></div>
+<div id="stats" class="panel hidden"><div class="card"><h2>Stats</h2><div id="statList"></div><h2>Achievements</h2><div id="achList"></div><button class="btn" data-close>Close</button></div></div>
+<div id="settings" class="panel hidden"><div class="card"><h2>Settings</h2>
+  <label>Master <input id="vm" type="range" min="0" max="100"></label>
+  <label>Music <input id="vmu" type="range" min="0" max="100"></label>
+  <label>SFX <input id="vs" type="range" min="0" max="100"></label>
+  <div class="btns"><button class="btn" id="exp">Export save</button><button class="btn" id="imp">Import save</button><button class="btn" id="rst">Reset</button></div>
+  <button class="btn" data-close>Close</button></div></div>
+<div id="result" class="overlay hidden"><div class="card"><h2 id="resTitle"></h2><p id="resTxt"></p><div class="btns"><button class="btn" id="resBack">Back to Facty</button><button class="btn hidden" id="resReplay"><i data-lucide="swords"></i>Replay bossfight</button></div></div></div>
+<div id="notfound" class="overlay hidden"><div class="card"><h1>404</h1><p>Nothing here. Wrong link.</p></div></div>
+<div id="cut" class="hidden"><p id="cutTxt"></p></div>
+<div id="toast" class="hidden"></div>
+<script type="module" src="/src/main.ts"></script>
+</body></html>

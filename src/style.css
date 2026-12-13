@@ -1,0 +1,83 @@
+@import "tailwindcss";
+:root {
+  --fx: 38%;
+  --fy: 72%;
+  --fw: 24%;
+  --accent: #3A64FD;
+  --accent-d: #2748c9;
+  --accent-l: #7d97ff;
+  --ink: #1c2a4d;
+  --glass: rgba(255, 255, 255, .74);
+  --line: #b7c6f2;
+  --soft: #7a8cc0;
+  --beat: .5s;
+  --spike: #6e0f0f
+}
+html,body{height:100%;margin:0;overscroll-behavior:none;font-family:"Segoe UI",Frutiger,"Frutiger Linotype","Myriad Pro","Open Sans",system-ui,sans-serif;color:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html{--bg-idle:url(/images/deco/idle-bg.png);background-image:var(--bg-idle),radial-gradient(ellipse 90% 55% at 50% 0%,#fff,transparent 70%),linear-gradient(180deg,#f4f9ff,#d9e6ff);background-size:cover;background-position:center;background-repeat:no-repeat}
+@media (orientation:portrait){html{--bg-idle:url(/images/deco/idle-bg-portrait.png),url(/images/deco/idle-bg.png)}}
+.hidden{display:none!important}
+svg.lucide{width:16px;height:16px;stroke-width:2;flex:none}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;flex-wrap:wrap;background:var(--glass);border-bottom:1px solid var(--line);box-shadow:0 1px 8px rgba(30,60,140,.12);position:relative;z-index:2}
+.top.col{flex-direction:column;align-items:stretch;gap:4px;background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.3);color:#fff;margin-top:22px}
+.between{display:flex;justify-content:space-between}
+.big{font:300 2.4rem "Segoe UI Light","Segoe UI",system-ui,sans-serif;color:var(--accent);line-height:1.1}.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;color:#fff;border:1px solid var(--accent-d);border-radius:3px;padding:6px 12px;font:600 14px inherit;font-family:inherit;cursor:pointer;text-shadow:0 1px 0 rgba(0,0,0,.25);background:linear-gradient(var(--accent-l) 0%,var(--accent) 50%,#2a4fe0 51%,var(--accent) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(20,40,110,.3)}
+.btn:hover{filter:brightness(1.08)}.btn:active{filter:brightness(.92);transform:translateY(1px)}.btn:disabled{opacity:.4;pointer-events:none}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;overflow:hidden}
+#stage::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-30%;height:60%;background:radial-gradient(ellipse at 50% 100%,rgba(58,100,253,.22),transparent 70%);pointer-events:none}
+#stageInner{position:relative;display:inline-block}
+#stageInner::after{content:"";position:absolute;left:10%;right:10%;bottom:-8px;height:16px;background:radial-gradient(ellipse,rgba(30,60,140,.28),transparent 70%);z-index:-1}
+.facty{display:block;height:clamp(200px,52vh,520px);max-width:92vw;object-fit:contain;pointer-events:none}
+.feet{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw);cursor:pointer;-webkit-user-drag:none}
+.ph{display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);color:var(--soft);font-size:12px;text-align:center}
+.facty.ph{min-width:220px;min-height:300px}.feet.ph{aspect-ratio:2/1}.eqimg.ph{font-size:9px}
+.bubble{position:absolute;top:8px;left:50%;translate:-50% 0;z-index:5;max-width:min(80vw,340px);background:#fff;color:#000;border:2px solid #000;border-radius:10px;padding:8px 12px;font:700 15px Arial,sans-serif}
+.bubble::after{content:"";position:absolute;bottom:-12px;left:28px;border:8px solid transparent;border-top:12px solid #000;border-bottom:0}
+#equipRow{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:var(--glass);border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom));position:relative;z-index:2}
+.eq{flex:0 0 auto;min-width:92px;display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(#fff,#e8efff);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:6px;font:inherit;cursor:pointer;box-shadow:inset 0 1px 0 #fff}
+.eq small{display:inline-flex;align-items:center;gap:3px}.eqimg{height:44px;width:44px;object-fit:contain}
+.eq.on{color:#fff;border-color:var(--accent-d);text-shadow:0 1px 0 rgba(0,0,0,.25);background:linear-gradient(var(--accent-l),var(--accent) 50%,#2a4fe0 51%,var(--accent))}
+.eq.locked{color:var(--soft);opacity:.75}
+.float{position:absolute;pointer-events:none;font:700 20px "Segoe UI",sans-serif;color:#fff;-webkit-text-stroke:3px #1c2a4d;paint-order:stroke fill;z-index:9}.float.bad{font-style:italic}
+.trail{position:absolute;width:64px;pointer-events:none}
+.overlay,.panel{position:fixed;inset:0;z-index:50;background:rgba(20,40,90,.4);display:flex;align-items:center;justify-content:center;padding:12px}
+.card{background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 30px rgba(30,60,140,.3);padding:16px;max-width:440px;width:100%;max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.card h1{font-size:1.4rem;font-weight:300;color:var(--accent)}.card h2{font-size:1.15rem;font-weight:300;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:4px}
+.card label{display:flex;justify-content:space-between;gap:10px}.card .btn{align-self:flex-start}
+.row{display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid rgba(60,90,180,.12)}.row>div{flex:1}.row.done{color:var(--soft)}
+#toast{position:fixed;top:12px;left:50%;translate:-50% 0;z-index:120;color:#fff;padding:8px 14px;font-weight:600;border-radius:3px;background:linear-gradient(var(--accent-l),var(--accent) 50%,#2a4fe0 51%,var(--accent));box-shadow:0 2px 8px rgba(20,40,110,.4)}
+#cut{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;padding:24px}
+#cutTxt{color:#fff;font:20px/1.5 "Courier New",monospace;text-align:center;max-width:32ch;min-height:6em}
+#cutTxt::after{content:"";animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+/* ---- bossfight: bg -> spikes -> content ---- */
+#boss{--accent:#a31a1a;--orb:2s;--ax:min(20vw,120px);--ay:min(8vh,60px);--bg-boss:url(/images/deco/boss-bg.png);color:#fff;position:fixed;overflow:hidden;
+  background-image:var(--bg-boss),radial-gradient(ellipse at 50% 35%,#5a0f0f,#2a0707 60%,#140303);background-size:cover;background-position:center;background-repeat:no-repeat}
+@media (orientation:portrait){#boss{--bg-boss:url(/images/deco/boss-bg-portrait.png),url(/images/deco/boss-bg.png)}}
+#boss[data-st=orange]{background:#ff8c00;color:#000;--spike:rgba(0,0,0,.3)}#boss[data-st=red]{background:#d00000;--spike:rgba(0,0,0,.35)}
+#boss[data-st=orange],#boss[data-st=red]{animation:edge .4s infinite}
+@keyframes edge{50%{box-shadow:inset 0 0 0 14px rgba(255,255,255,.7)}}
+#boss>:not(#bossSpikes){position:relative;z-index:2}
+#bossSpikes{position:absolute;inset:0;z-index:1;pointer-events:none;animation:spike var(--beat) ease-out infinite}
+.sp{position:absolute;left:0;right:0;height:var(--sp-h,64px);background:url(/images/deco/boss-spikes.png) repeat-x center top/auto 100%}
+.sp.top{top:0}.sp.bot{bottom:0;transform:scaleY(-1)}
+/* CSS zigzag fallback. Once boss-spikes.png exists, set --zig:none on #boss */
+#bossSpikes::before,#bossSpikes::after{content:"";display:var(--zig,block);position:absolute;left:0;right:0;height:26px;background:var(--spike,#6e0f0f);
+  -webkit-mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='26'><polygon points='0,0 28,0 14,26'/></svg>") repeat-x 0 0/28px 26px;
+  mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='26'><polygon points='0,0 28,0 14,26'/></svg>") repeat-x 0 0/28px 26px}
+#bossSpikes::before{top:0}#bossSpikes::after{bottom:0;transform:scaleY(-1)}
+@keyframes spike{0%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes bop{0%{transform:scale(1.025)}100%{transform:scale(1)}}
+.bar{height:14px;border:1px solid rgba(255,255,255,.65);border-radius:2px;background:rgba(0,0,0,.4);overflow:hidden}
+.bar>i{display:block;height:100%;width:100%;background:linear-gradient(#ff7a7a,#c21f1f 50%,#8e1111 51%,#b01818)}.bar>i.blue{background:linear-gradient(#fff,#d5ddf0 50%,#b7c2dd 51%,#d5ddf0)}
+#bossLabel{text-align:center;font-size:clamp(2rem,10vw,4.5rem);font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4);min-height:1.2em}
+#yohanBox{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+#bopper{animation:bop var(--beat) ease-out infinite}
+/* phase 2: figure 8 = x at half the speed of y */
+#boss[data-ph="2"] #orbX{animation:ox var(--orb) cubic-bezier(.37,0,.63,1) infinite alternate;animation-delay:calc(var(--orb) / -2)}
+#boss[data-ph="2"] #orbY{animation:oy calc(var(--orb) / 2) cubic-bezier(.37,0,.63,1) infinite alternate;animation-delay:calc(var(--orb) / -4)}
+@keyframes ox{from{transform:translateX(calc(var(--ax) * -1))}to{transform:translateX(var(--ax))}}
+@keyframes oy{from{transform:translateY(calc(var(--ay) * -1))}to{transform:translateY(var(--ay))}}
+#yohanImg img,#yohanImg .ph{height:clamp(150px,34vh,340px);max-width:70vw;object-fit:contain;pointer-events:none}#yohanImg .ph{min-width:150px;color:#fff;border-color:rgba(255,255,255,.5)}
+@media (prefers-reduced-motion:reduce){#boss,#bossSpikes,#bopper,#orbX,#orbY{animation:none!important}}
